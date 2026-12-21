@@ -2,7 +2,7 @@
 
 # CBP Border Enforcement Database
 
-U.S. Customs and Border Protection (CBP) enforcement records released through the Deportation Data Project (DDP) under the Freedom of Information Act (FOIA). They include Border Patrol apprehensions and encounters, Office of Field Operations (OFO) inadmissibility events at ports of entry, Title 42 expulsions and CBP One appointments. An inadmissibility event records a person arriving at a port of entry who was deemed inadmissible. Use the table guide to select a record type and its actual coverage before querying. The eight tables contain about 51.3 million stored rows across overlapping and superseded series, not that many distinct people or events. Some periods have substantial gaps, and no stable cross-release person linkage is supplied. Do not add overlapping series or treat missing months as zero activity.
+U.S. Customs and Border Protection (CBP) enforcement records released through the Deportation Data Project (DDP) under the Freedom of Information Act (FOIA). They include Border Patrol apprehensions and encounters, Office of Field Operations (OFO) inadmissibility events at ports of entry, Title 42 expulsions and CBP One appointments. An inadmissibility event records a person arriving at a port of entry who was deemed inadmissible. Use the table guide to select a record type and its actual coverage before querying. The eight tables contain about 51.7 million stored rows across overlapping and superseded series, not that many distinct people or events. Some periods have substantial gaps, and no stable cross-release person linkage is supplied. Do not add overlapping series or treat missing months as zero activity.
 
 <a id="quick-start"></a>
 
@@ -51,9 +51,9 @@ FY means fiscal year; CY means calendar year.
 
 | Table | One row per | Coverage | Source files |
 |-------|-------------|----------|--------------|
-| `apprehensions` | person apprehended by Border Patrol | Oct 2007 - Dec 2025 (gaps: Apr-Sep 2014, Oct 2022 - Mar 2024, Jul-Nov 2024, Aug 2025) | 30 |
+| `apprehensions` | person apprehended by Border Patrol | Oct 2007 - Sep 2026 (gaps: Apr-Sep 2014, Oct 2022 - Mar 2024, Jul-Nov 2024, Aug 2025) | 38 |
 | `apprehensions_origin` | apprehension, with place of birth | fiscal year 2000 - FY2022 | 23 |
-| `encounters` | Border Patrol encounter (prior-encounter history, seizures) | fiscal year 2010 - FY2018, Oct 2022 - Sep 2024 | 17 |
+| `encounters` | Border Patrol encounter (prior-encounter history, seizures) | fiscal year 2010 - FY2018, Oct 2022 - Sep 2025 | 18 |
 | `inadmissibles` | person deemed inadmissible at a port of entry (OFO) | calendar year 2014 - Jan 2026 | 19 of 42 (selected non-overlapping files) |
 | `title42_expulsions` | Title 42 expulsion | Mar 2020 - May 2022 | 3 |
 | `cbp_one` | CBP One appointment (individual-level extract) | Jan 12 - Oct 31 2023 | 1 |
@@ -61,6 +61,15 @@ FY means fiscal year; CY means calendar year.
 | `inadmissibles_superseded` | older overlapping inadmissibility release records, retained for reference | rows from the 23 overlapping release files | 23 |
 
 `inadmissibles` uses selected files covering non-overlapping periods. The 23 older overlapping releases remain in `inadmissibles_superseded` for comparison; do not add them to the main table as additional events.
+
+**Coverage freshness (Dec 2026 refresh).** Apprehensions (through Sep 2026) and
+encounters (through FY2025) were refreshed from the Deportation Data Project's public
+GitHub repo [deportationdata/cbp](https://github.com/deportationdata/cbp) (git-LFS),
+because deportationdata.org now blocks non-browser clients. Inadmissibles (Jan 2026),
+CBP One, Title 42 and place-of-origin files exist **only** behind that browser-gated
+site (the upstream OFO pipeline is still "in progress"), so their coverage is
+unchanged; it will be extended when upstream publishes them to GitHub or the site
+becomes reachable again.
 
 See the [data dictionary](https://github.com/ian-nason/cbp-database/blob/main/DICTIONARY.md) for column definitions. Row counts, columns and null rates are also in `DICTIONARY.md`.
 
@@ -70,7 +79,7 @@ Use `_files` to inspect which release a row or coverage window came from.
 
 | Table | One row per | Contents | Files |
 |---|---|---|---|
-| `_files` | source file | window, DDP row count, URL, whether included in the selected non-overlapping files and why not | 121 |
+| `_files` | source file | window, DDP row count, URL, whether included in the selected non-overlapping files and why not | 130 |
 
 ## Researcher caveats
 
@@ -116,7 +125,7 @@ enforcement) and [eoir-database](https://github.com/ian-nason/eoir-database) (im
 
 ### How the release files were combined
 
-CBP answers each FOIA request with a fresh extract, so the 121 files differ in
+CBP answers each FOIA request with a fresh extract, so the 130 files differ in
 column names (the same field appears as `CITIZENSHIP`, `CITIZENSHIP_CD` or `Citizenship
 Country Name`), in header-row position, in sheet layout (some annual files have one sheet
 per quarter) and in coverage window. The build:
@@ -135,6 +144,9 @@ per quarter) and in coverage window. The build:
    2025-09-07): 19 files. The other 23 inadmissibles files are loaded unchanged into
    `inadmissibles_superseded`, and `_files` records the reason (`in_base_table`,
    `superseded_reason`). `_files` is the authoritative list; the counts here are copied from it.
+   One apprehensions overlap is resolved the same way by a trim: the redacted
+   Jan-Mar 2026 file is the only source for January 2026, so it is kept only through
+   2026-01-31 and the fuller Feb-Mar 2026 release covers the rest of its window.
 
 Dates: DuckDB timestamps (Excel serials and `MM/DD/YYYY` text both parsed). Redaction
 markers such as `(b)(6)` are stored as NULL.
@@ -143,10 +155,16 @@ markers such as `(b)(6)` are stored as NULL.
 
 ```bash
 uv sync
-uv run python refresh_releases.py   # re-read the DDP page: adds new files to releases.json / download_list.tsv, reports removed ones (--check to only report)
-./scripts_download.sh               # 121 files, 4.6 GB, from box.com links in download_list.tsv; exits 1 if any download failed
-uv run python build_database.py  # ~45 minutes, DuckDB capped at 4 GB, pandas one sheet at a time
-uv run python publish_to_hf.py --token hf_xxx --verify
+# refresh_releases.py re-reads deportationdata.org/data/cbp.html, which now answers
+# 403 to non-browser clients -- do NOT rely on it. New apprehensions/encounters files
+# are listed in the public GitHub repo deportationdata/cbp; add them to releases.json
+# / download_list.tsv by hand with their media.githubusercontent.com git-LFS URLs
+# (the LFS etag is the file's sha256).
+./scripts_download.sh               # 130 files, 4.7 GB, Box + GitHub-LFS links in download_list.tsv; exits 1 if any download failed
+uv run python build_database.py  # ~60 minutes, DuckDB capped at 4 GB, pandas one sheet at a time
+uv run python publish_to_hf.py --dictionary DICTIONARY.md \
+    --source-manifest evidence/source-manifest-2026-12-20.json \
+    --data-date-range 2000..2026-09 --dataset-id cbp --manifest-out release-manifest.json
 ```
 
 ### License

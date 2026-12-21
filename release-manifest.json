@@ -1,0 +1,163 @@
+{
+  "attach_file": "cbp.duckdb",
+  "build": {
+    "built_at": "2026-12-21T00:16:26Z",
+    "command": "publish_to_hf.py --dictionary DICTIONARY.md --source-manifest evidence/source-manifest-2026-12-20.json --data-date-range 2000..2026-09 --dataset-id cbp --manifest-out release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "781c9051ee8a7237c41855f3b2912c59ee4c239c"
+  },
+  "coverage": {
+    "data_date_range": "2000..2026-09"
+  },
+  "dataset_id": "cbp",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 1608527872,
+      "name": "cbp.duckdb",
+      "role": "database",
+      "sha256": "5977b10a6fb11b8d214224a03ce20bc1e34b6e5925afc313f75accef71ac7f27"
+    },
+    {
+      "bytes": 18739,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "1fa3baaf7a4bcbda21a7a8a16221db42d52a784d759f861f440c6be1878c8f46"
+    }
+  ],
+  "hf_repo": "Nason/cbp-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "cc0-1.0",
+    "license_link": null,
+    "license_name": null
+  },
+  "schema": {
+    "table_rows": {
+      "apprehensions": 7999544,
+      "apprehensions_origin": 16719589,
+      "cbp_one": 323686,
+      "cbp_one_monthly": 27731,
+      "encounters": 7418573,
+      "inadmissibles": 11591432,
+      "inadmissibles_superseded": 5634463,
+      "title42_expulsions": 1976471
+    },
+    "tables": 8,
+    "total_rows": 51691489
+  },
+  "sources": {
+    "dataset": "cbp",
+    "existing_files": {
+      "count": 121,
+      "note": "unchanged; local raw cache from the 2026-09-15 build reused, all present and non-empty",
+      "source": "UCLA Box shared links pinned in download_list.tsv (deportationdata.org listing of 2026-09)"
+    },
+    "new_files": [
+      {
+        "bytes": 5491501,
+        "local": "apprehensions/2026-01-01_2026-03-31_010.xlsx",
+        "retrieved_at": "2026-12-20T21:12:04Z",
+        "sha256": "f52ab4590f0089f2da51dec435f936017401a4b04a1a8563d7d7cde5f8673b46",
+        "upstream_name": "usbp_nationwide_apprehensions_january_1_2026_through_march_31_2026_redacted.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_nationwide_apprehensions_january_1_2026_through_march_31_2026_redacted.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 3507043,
+        "local": "apprehensions/2026-02-01_2026-03-31_011.xlsx",
+        "retrieved_at": "2026-12-20T21:12:05Z",
+        "sha256": "9a9a232faa322e5903a7d9e7cc8d370fdf28d6584fb564e9e31cf260e9046235",
+        "upstream_name": "usbp_apprehension_data_february-march_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_data_february-march_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 2126383,
+        "local": "apprehensions/2026-04-01_2026-04-30_012.xlsx",
+        "retrieved_at": "2026-12-20T21:12:06Z",
+        "sha256": "6b3cb40dfac0d0c88fa9682b5b664477331efa115784f52c56ef7e9986d32e4d",
+        "upstream_name": "usbp_apprehension_data_april_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_data_april_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 1857222,
+        "local": "apprehensions/2026-05-01_2026-05-31_013.xlsx",
+        "retrieved_at": "2026-12-20T21:12:06Z",
+        "sha256": "bcb0c233daf71e3897f1268214840b1219d52769f291fa035f207e26effbf7f0",
+        "upstream_name": "usbp_apprehension_may_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_may_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 3582893,
+        "local": "apprehensions/2026-06-01_2026-06-30_014.xlsx",
+        "retrieved_at": "2026-12-20T21:12:07Z",
+        "sha256": "c08b4b20c9d1f8fcce06a232f751ae69fc87aab4206c2d65edf3c843712a9af7",
+        "upstream_name": "usbp_apprehension_june_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_june_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 3384293,
+        "local": "apprehensions/2026-07-01_2026-07-31_015.xlsx",
+        "retrieved_at": "2026-12-20T21:12:08Z",
+        "sha256": "5b2de40a1465c61e25e2e6554b0838a35751fcea8f1a7ee4fd5e19c20f4d92a5",
+        "upstream_name": "usbp_apprehension_july_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_july_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 3072689,
+        "local": "apprehensions/2026-08-01_2026-08-31_016.xlsx",
+        "retrieved_at": "2026-12-20T21:12:09Z",
+        "sha256": "4e648d8c0c6fad5c332c21821fc9a1c616a708faa7c3171634ae382b5d4cdec3",
+        "upstream_name": "usbp_apprehension_august_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_august_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 3321252,
+        "local": "apprehensions/2026-09-01_2026-09-30_017.xlsx",
+        "retrieved_at": "2026-12-20T21:12:09Z",
+        "sha256": "3e0ff413031455a578b43716f16c7c81e43c9dfc0bdd4b9be89f8c41187a2306",
+        "upstream_name": "usbp_apprehension_september_2026.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/apprehensions/source-files/included/usbp_apprehension_september_2026.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      },
+      {
+        "bytes": 43589944,
+        "local": "encounters/2024-10-01_2025-09-30_018.xlsx",
+        "retrieved_at": "2026-12-20T21:12:22Z",
+        "sha256": "6551836535694c58c1cc3c2b46be90e043e42499b27fa758dc6c4597f489b4c0",
+        "upstream_name": "usbp_encounter_subject_details_fy2025.xlsx",
+        "url": "https://media.githubusercontent.com/media/deportationdata/cbp/main/data/encounters/source-files/included/usbp_encounter_subject_details_fy2025.xlsx",
+        "verification": "sha256 of downloaded bytes equals the upstream git-LFS OID (= media.githubusercontent etag) and matches receipts/unblocked-freshness-evidence.md"
+      }
+    ],
+    "refresh": "run-20261220-fable cbp-refresh",
+    "upstream": {
+      "head": "10c71137 (2026-12-14)",
+      "note": "deportationdata.org/data/cbp.html answers 403 to non-browser clients; these files were fetched from the public GitHub repo's git-LFS media URLs with plain curl",
+      "repo": "https://github.com/deportationdata/cbp"
+    }
+  },
+  "verified": {
+    "data_revision": "db23edba11ead22267b4d5fb0c62716d120f1b61",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "cbp.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "435714309768a5842d02a38be13b953ddd4fe1d5",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/435714309768a5842d02a38be13b953ddd4fe1d5/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/435714309768a5842d02a38be13b953ddd4fe1d5/README.md",
+      "cbp.duckdb": "https://huggingface.co/datasets/Nason/cbp-database/resolve/435714309768a5842d02a38be13b953ddd4fe1d5/cbp.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cbp-database/resolve/435714309768a5842d02a38be13b953ddd4fe1d5/release-manifest.json"
+    },
+    "verified_at": "2026-12-21T00:16:30Z"
+  }
+}

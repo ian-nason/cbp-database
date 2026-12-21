@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Build cbp.duckdb from the Deportation Data Project's CBP FOIA releases.
 
-Source: https://deportationdata.org/data/cbp.html (121 xlsx files, listed in
-releases.json with their DDP-reported windows). Six record types become six
-tables:
+Source: the Deportation Data Project's CBP FOIA releases (130 xlsx files, listed
+in releases.json with their DDP-reported windows). 121 files were pinned from the
+Box links on https://deportationdata.org/data/cbp.html; since that page became
+browser-gated, 9 newer files (Jan-Sep 2026 apprehensions, FY2025 encounters) are
+pinned from the public GitHub repo https://github.com/deportationdata/cbp via
+its git-LFS media URLs. Six record types become six tables:
 
-    apprehensions          Border Patrol apprehensions, FY2008 - Dec 2025 (annual/quarterly/monthly files)
+    apprehensions          Border Patrol apprehensions, FY2008 - Sep 2026 (annual/quarterly/monthly files)
     apprehensions_origin   Border Patrol apprehensions with place of birth, FY2000 - FY2022
-    encounters             Border Patrol encounters, FY2010 - FY2018 and FY2023 - FY2024
+    encounters             Border Patrol encounters, FY2010 - FY2018 and FY2023 - FY2025
     inadmissibles          Office of Field Operations "deemed inadmissible" events, CY2014 - Jan 2026
     title42_expulsions     Title 42 expulsions, FY2020 - FY2022
     cbp_one                CBP One appointments (individual-level extract, Jan - Oct 2023)
@@ -51,9 +54,9 @@ TYPE_TO_TABLE = {
 }
 
 TABLE_DESCRIPTIONS = {
-    "apprehensions": "Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Dec 2025; monthly gaps where CBP has not yet released data)",
+    "apprehensions": "Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Sep 2026; monthly gaps where CBP has not yet released data)",
     "apprehensions_origin": "Border Patrol apprehensions with place of birth (country/state/city), one row per apprehension, FY2000 - FY2022",
-    "encounters": "Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2024",
+    "encounters": "Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2025",
     "inadmissibles": "Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Jan 2026",
     "title42_expulsions": "Title 42 expulsions by Border Patrol, one row per expulsion, FY2020 - FY2022",
     "cbp_one": "CBP One app appointments at ports of entry, individual-level extract, Jan 12 - Oct 31 2023",
@@ -121,6 +124,37 @@ ALIASES = {
     "inadmissibles_subject_count": "person_count", "inadmissibles_count": "person_count",
     "port_name": "port_name", "prmry_lang_txt": "language",
     "cbpone_rqstd_entry_dt": "requested_entry_date", "rqstd_poe_cd": "requested_port_code",
+    # 2026 monthly apprehension files + FY2025 encounters (fetched from the
+    # deportationdata/cbp GitHub repo after deportationdata.org became
+    # browser-gated; header variants new to these releases)
+    "subject_gender": "gender", "subject_age": "age", "subject_marital_status": "marital_status",
+    "subject_demographic": "demographic", "subject_disposition_code": "disposition",
+    "subject_prosecution_indicator": "referred_for_prosecution",
+    "referred_for_prosecution_under_8usc1325_or_8usc1326": "referred_for_prosecution",
+    "arrest_sector": "sector", "arrest_state": "state", "arrest_latitude": "latitude",
+    "arrest_border": "border", "arrest_method_desc": "arrest_method",
+    "arrest_landmark_desc": "landmark", "arrest_sl_checkpoint_indicator": "arrest_at_checkpoint",
+    "children_nationality": "num_children_and_nationality", "of_children_in_event": "num_children",
+    "fmu_group_number": "fmu_number", "case_id": "unique_case_id",
+    "alien": "alien_number", "subject_afile": "alien_number",
+    "arresting_agent_hash": "agent_hash_id",
+    "sector_of_bookout": "sector_of_booked_out", "highest_statue_charge": "statute_charge",
+    "ncic_code": "ncic_charge_code", "ncic_description": "ncic_desc",
+    "earliest_encounter_date_time": "earliest_encounter_date",
+    "earliest_app_date": "earliest_encounter_date", "earliest_app_date_time": "earliest_encounter_date",
+    "most_recent_encounter_date_time": "most_recent_prior_encounter_datetime",
+    "most_recent_app_date": "most_recent_prior_encounter_datetime",
+    "of_previous_apps": "num_previous_encounters",
+    "apprehension_date": "event_datetime", "final_bookout": "final_bookout_datetime",
+    "status_at_entry_lpr_status": "status_at_entry",
+    "immigration_status_code": "lpr", "subject_immigration_status_code": "lpr",
+    "transferred_to_group_removal_type": "transferred_to_group",
+    "birth_country": "country_of_birth", "subject_ethnicity_cd": "ethnicity",
+    "subject_time_in_us": "time_in_us", "time_in_us_cd": "time_in_us",
+    "subject_smuggle_cost": "smuggled_cost",
+    "city_state_of_residence": "city_of_residence", "country_of_res_cd": "country_of_residence",
+    "unique_case_id_we_don_t_provide": "unique_case_id",
+    "unique_person_id_we_don_t_provide": "unique_person_identifier",
 }
 
 DATETIME_COLS = {"event_datetime", "appointment_created_datetime", "entry_date", "final_bookout_datetime", "case_filing_date",
@@ -159,15 +193,35 @@ SUPERSEDED = {
 }
 # Date trims applied to canonical files whose window overlaps a neighbour.
 TRIM_BEFORE = {"2025-09-01_2026-01-31_024.xlsx": "2025-09-07"}  # 019 covers through 2025-09-06
+# TRIM_AFTER: the Jan-Mar 2026 redacted apprehensions file is the only source for
+# January 2026, but the fuller Feb-Mar 2026 release covers the rest of its window;
+# keep only its January rows (rows with event_datetime >= the date are deleted).
+TRIM_AFTER = {"2026-01-01_2026-03-31_010.xlsx": "2026-02-01"}  # 011 covers Feb-Mar 2026
 
 CBP_ONE_INDIVIDUAL = "2023-01-12_2023-10-31_118.xlsx"
 
 
-def norm(h: str) -> str:
+# Per-file header fixes applied before ALIASES (keyed on the normalised raw header).
+# In the redacted Jan-Mar 2026 file, "Nationality" sits next to "#of Children in
+# Event" and holds the accompanying children's nationality (5.5% filled), while
+# "Citizenship" holds the subject's; the global nationality->citizenship alias
+# would swap them.
+FILE_COLUMN_OVERRIDES = {
+    "2026-01-01_2026-03-31_010.xlsx": {"nationality": "nationality_of_children"},
+}
+
+
+def norm_raw(h: str) -> str:
     h = str(h).replace("\n", " ").strip().lower()
     h = re.sub(r"\(.*?\)", " ", h)
-    h = re.sub(r"[^a-z0-9]+", "_", h).strip("_")
-    return ALIASES.get(h, h)
+    return re.sub(r"[^a-z0-9]+", "_", h).strip("_")
+
+
+def norm(h: str, overrides: dict[str, str] | None = None) -> str:
+    raw = norm_raw(h)
+    if overrides and raw in overrides:
+        return overrides[raw]
+    return ALIASES.get(raw, raw)
 
 
 def find_header_row(path: Path, sheet: str, max_scan: int = 15) -> int:
@@ -183,9 +237,10 @@ def read_sheet(path: Path, sheet: str) -> pd.DataFrame | None:
     if df.shape[1] < 3 or len(df) == 0:
         return None
     # normalise + de-duplicate column names
+    overrides = FILE_COLUMN_OVERRIDES.get(path.name)
     cols, seen = [], {}
     for c in df.columns:
-        n = norm(c) or "col"
+        n = norm(c, overrides) or "col"
         if n in seen:
             seen[n] += 1; n = f"{n}_{seen[n]}"
         else:
@@ -257,10 +312,14 @@ def build_table(con, table: str, rels: list[dict]) -> tuple[int, int]:
             con.execute(f'DROP TABLE "{s}"')
         cast_columns(con, target)
     if stages:
-        for fname, before in TRIM_BEFORE.items():
-            if "event_datetime" in [r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()]:
-                n = con.execute(f"DELETE FROM {table} WHERE source_file = ? AND event_datetime < ?", [fname, before]).fetchone()
+        has_dt = "event_datetime" in [r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()]
+        if has_dt:
+            for fname, before in TRIM_BEFORE.items():
+                con.execute(f"DELETE FROM {table} WHERE source_file = ? AND event_datetime < ?", [fname, before])
                 print(f"    trimmed rows before {before} from {fname}")
+            for fname, cutoff in TRIM_AFTER.items():
+                con.execute(f"DELETE FROM {table} WHERE source_file = ? AND event_datetime >= ?", [fname, cutoff])
+                print(f"    trimmed rows on/after {cutoff} from {fname}")
         n_base = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     if sup_stages:
         n_sup = con.execute(f"SELECT COUNT(*) FROM {table}_superseded").fetchone()[0]
@@ -292,8 +351,12 @@ def run_validation(con) -> int:
              "SELECT COUNT(event_datetime) * 1.0 / COUNT(*) FROM inadmissibles", lambda v: v > 0.98, lambda v: f"{v:.2%}")
     ck.query(con, "inadmissibles latest event in 2026",
              "SELECT MAX(event_datetime) FROM inadmissibles", lambda d: str(d) >= "2026-01-01", str)
-    ck.query(con, "apprehensions latest event in Dec 2025",
-             "SELECT MAX(event_datetime) FROM apprehensions", lambda d: str(d) >= "2025-12-01", str)
+    ck.query(con, "apprehensions latest event in Sep 2026",
+             "SELECT MAX(event_datetime) FROM apprehensions", lambda d: str(d) >= "2026-09-01", str)
+    ck.query(con, "encounters latest event in Sep 2025 (FY2025 file)",
+             "SELECT MAX(event_datetime) FROM encounters", lambda d: str(d) >= "2025-09-01", str)
+    ck.query(con, "encounters event_datetime parsed (> 98%)",
+             "SELECT COUNT(event_datetime) * 1.0 / COUNT(*) FROM encounters", lambda v: v > 0.98, lambda v: f"{v:.2%}")
     # tiling: no two base files overlap in window (per table)
     # Files with an identical window are parts of one release (e.g. "2023 Records Part 1/2/3"),
     # not overlaps; the 019/024 pair is resolved by TRIM_BEFORE.
@@ -303,7 +366,9 @@ def run_validation(con) -> int:
          AND a."table" NOT IN ('cbp_one_monthly') AND a.window_start <= b.window_end AND b.window_start <= a.window_end
          AND NOT (a.window_start = b.window_start AND a.window_end = b.window_end)
          AND NOT (a.source_file IN ('2025-06-01_2025-09-06_019.xlsx','2025-09-01_2026-01-31_024.xlsx')
-                  AND b.source_file IN ('2025-06-01_2025-09-06_019.xlsx','2025-09-01_2026-01-31_024.xlsx'))""",
+                  AND b.source_file IN ('2025-06-01_2025-09-06_019.xlsx','2025-09-01_2026-01-31_024.xlsx'))
+         AND NOT (a.source_file IN ('2026-01-01_2026-03-31_010.xlsx','2026-02-01_2026-03-31_011.xlsx')
+                  AND b.source_file IN ('2026-01-01_2026-03-31_010.xlsx','2026-02-01_2026-03-31_011.xlsx'))""",
              lambda n: n == 0, lambda n: f"{n} overlapping pairs")
     ck.query(con, "every listed file loaded", "SELECT COUNT(*) FROM _files f WHERE NOT EXISTS (SELECT 1 FROM (SELECT DISTINCT source_file FROM apprehensions UNION ALL SELECT DISTINCT source_file FROM apprehensions_origin UNION ALL SELECT DISTINCT source_file FROM encounters UNION ALL SELECT DISTINCT source_file FROM inadmissibles UNION ALL SELECT DISTINCT source_file FROM inadmissibles_superseded UNION ALL SELECT DISTINCT source_file FROM title42_expulsions UNION ALL SELECT DISTINCT source_file FROM cbp_one UNION ALL SELECT DISTINCT source_file FROM cbp_one_monthly) s WHERE s.source_file = f.source_file)",
              lambda n: n == 0, lambda n: f"{n} files missing")

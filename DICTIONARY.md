@@ -6,60 +6,60 @@ Columns are the union of every release's headers (synonyms merged); a NULL rate 
 
 ## apprehensions
 
-Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Dec 2025; monthly gaps where CBP has not yet released data)
+Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Sep 2026; monthly gaps where CBP has not yet released data)
 
-Rows: 7,907,911
+Rows: 7,999,544
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | citizenship | VARCHAR | 0.0% | AFGHA |  |
 | gender | VARCHAR | 0.0% | F |  |
 | age | INTEGER | 0.1% | 0 |  |
-| uac_indicator | VARCHAR | 92.5% | N |  |
-| credible_fear_indicator | VARCHAR | 94.4% | N |  |
+| uac_indicator | VARCHAR | 92.4% | N |  |
+| credible_fear_indicator | VARCHAR | 94.5% | N |  |
 | marital_status | VARCHAR | 26.3% | D |  |
-| entry_date | TIMESTAMP | 0.8% | 1800-04-13 00:00:00 |  |
-| status_at_entry | VARCHAR | 0.0% | 324 |  |
-| lpr | VARCHAR | 100.0% | LPR |  |
+| entry_date | TIMESTAMP | 1.0% | 1800-04-13 00:00:00 |  |
+| status_at_entry | VARCHAR | 0.1% | 324 |  |
+| lpr | VARCHAR | 99.6% | AW |  |
 | event_datetime | TIMESTAMP | 0.0% | 2007-10-01 00:00:00 |  |
 | sector | VARCHAR | 0.2% | BBT | Border Patrol sector (apprehensions/encounters) |
 | disposition | VARCHAR | 0.0% | ADMDPT |  |
-| statute_charge | VARCHAR | 19.3% | 10 USC 164C |  |
-| arrest_method | VARCHAR | 0.0% | 287(g) Program |  |
+| statute_charge | VARCHAR | 19.6% | 10 USC 164C |  |
+| arrest_method | VARCHAR | 0.1% | 287(g) Program |  |
 | source_file | VARCHAR | 0.0% | 2007-10-01_2008-09-30_185.xlsx | FOIA release file the row came from; joins to _files.source_file |
 | source_sheet | VARCHAR | 0.0% | APPs |  |
 | window_start | VARCHAR | 0.0% | 2007-10-01 |  |
 | window_end | VARCHAR | 0.0% | 2008-09-30 |  |
-| referred_for_prosecution | VARCHAR | 84.5% | N |  |
-| charge_code | VARCHAR | 89.6% | 18 USC 1001 |  |
-| case_filing_date | TIMESTAMP | 89.7% | 1918-10-29 00:00:00 |  |
-| fmua_indicator | VARCHAR | 79.9% | FMUA AAC |  |
-| cds_program | VARCHAR | 88.0% | ACA_ECUA |  |
+| referred_for_prosecution | VARCHAR | 83.8% | N |  |
+| charge_code | VARCHAR | 89.2% | 18 USC 1001 |  |
+| case_filing_date | TIMESTAMP | 89.4% | 1918-10-29 00:00:00 |  |
+| fmua_indicator | VARCHAR | 79.6% | FMUA AAC |  |
+| cds_program | VARCHAR | 88.1% | ACA_ECUA |  |
 | ces_indicator | VARCHAR | 98.7% | Y |  |
-| ncic_charge_code | VARCHAR | 98.7% | (b)(7)( E) |  |
-| ncic_desc | VARCHAR | 98.7% | (b)(7)( E) |  |
-| final_bookout_datetime | TIMESTAMP | 36.4% | 1900-01-01 00:00:00 |  |
-| removal_type | VARCHAR | 51.2% | BKT |  |
-| num_children_and_nationality | VARCHAR | 99.4% | 0 |  |
-| subject_key | VARCHAR | 93.8% | (b)(6)(b)(7)( C) | CBP anonymized person key where released (2021+ files only); not stable across releases |
-| num_people_per_event | INTEGER | 93.8% | 1 |  |
-| event_number | VARCHAR | 93.8% | (b)(6)(b)(7)( C)(b)(7)( E) | CBP event identifier where released |
-| city_of_birth | VARCHAR | 97.7% | (HONDURAS) |  |
-| birth_state | VARCHAR | 94.4% | AGUASCALIENTES |  |
-| language | VARCHAR | 99.3% | #MULTIVALUE |  |
-| num_previous_encounters | INTEGER | 94.8% | 0 |  |
-| most_recent_prior_encounter_datetime | TIMESTAMP | 98.9% | 1998-05-01 20:00:00 |  |
-| credible_fear_ind | VARCHAR | 98.3% | N |  |
-| fmu_number | VARCHAR | 98.7% | (b)(6)(b)(7)( C) |  |
-| first_country_of_residence | VARCHAR | 96.5% | . |  |
+| ncic_charge_code | VARCHAR | 98.6% | (b)(7)( E) |  |
+| ncic_desc | VARCHAR | 98.6% | (b)(7)( E) |  |
+| final_bookout_datetime | TIMESTAMP | 36.0% | 1900-01-01 00:00:00 |  |
+| removal_type | VARCHAR | 51.3% | BKT |  |
+| num_children_and_nationality | VARCHAR | 98.8% | 0 |  |
+| subject_key | VARCHAR | 93.5% | (b)(6)(b)(7)( C) | CBP anonymized person key where released (2021+ files only); not stable across releases |
+| num_people_per_event | INTEGER | 93.9% | 1 |  |
+| event_number | VARCHAR | 92.9% |  (b)(6)(b)(7)(C)(b)(7)( E) | CBP event identifier where released |
+| city_of_birth | VARCHAR | 96.9% | (HONDURAS) |  |
+| birth_state | VARCHAR | 94.3% | AGUASCALIENTES |  |
+| language | VARCHAR | 99.2% | #MULTIVALUE |  |
+| num_previous_encounters | INTEGER | 93.7% | 0 |  |
+| most_recent_prior_encounter_datetime | TIMESTAMP | 98.0% | 1985-01-01 17:46:00 |  |
+| credible_fear_ind | VARCHAR | 98.2% | N |  |
+| fmu_number | VARCHAR | 98.8% | (b)(6)(b)(7)( C) |  |
+| first_country_of_residence | VARCHAR | 95.8% | . |  |
 | gang_indicator | VARCHAR | 100.0% | (b)(7)( E) |  |
-| cds_program_code | VARCHAR | 97.8% | - |  |
-| ces_criminal_indicator | VARCHAR | 95.7% | N |  |
-| demographic | VARCHAR | 94.5% | FMUA |  |
+| cds_program_code | VARCHAR | 97.5% | - |  |
+| ces_criminal_indicator | VARCHAR | 94.7% | N |  |
+| demographic | VARCHAR | 94.0% | FMUA |  |
 | ethnicity | VARCHAR | 100.0% | H |  |
-| juvenile | VARCHAR | 95.3% | N |  |
+| juvenile | VARCHAR | 94.6% | Adult |  |
 | transfer_to_ero | VARCHAR | 97.6% | BKT |  |
-| arrest_time | VARCHAR | 99.6% | 00:00:00 |  |
+| arrest_time | VARCHAR | 98.6% | 00:00:00 |  |
 | charge_code_statue_charge | VARCHAR | 99.8% | 8 USC 1325 |  |
 | ncic_charge_code_owned_by_doj_not_cbp | VARCHAR | 100.0% |  |  |
 | ncic_desc_owned_by_doj_not_cbp | VARCHAR | 100.0% |  |  |
@@ -68,24 +68,44 @@ Rows: 7,907,911
 | unique_person_identifier | VARCHAR | 100.0% |  |  |
 | sector_district | VARCHAR | 99.8% | BBT |  |
 | general_processing_code | VARCHAR | 99.7% | ACA_HOND |  |
-| transferred_to_group | VARCHAR | 99.3% | BKT |  |
+| transferred_to_group | VARCHAR | 98.9% | BKT |  |
 | criminal_conviction | VARCHAR | 99.7% | N |  |
 | ncic_charge_code_defer_to_doj | VARCHAR | 100.0% |  |  |
 | ncic_desc_defer_to_doj | VARCHAR | 100.0% |  |  |
-| state_of_birth | VARCHAR | 99.3% | AGUASCALIENTES |  |
+| state_of_birth | VARCHAR | 98.7% | AGUASCALIENTES |  |
 | birth_date | TIMESTAMP | 100.0% |  |  |
 | transferred_to_group_1 | VARCHAR | 99.4% | (b)(7)( E) |  |
 | gang_name | VARCHAR | 100.0% | (b)(7)( E) |  |
 | landmark_name_for_latest_apprehension | VARCHAR | 100.0% |  |  |
-| country_of_res_cd | VARCHAR | 99.9% | AFGHA |  |
-| country_of_birth | VARCHAR | 99.3% | AFGHA |  |
+| country_of_residence | VARCHAR | 99.8% | AFGHA |  |
+| country_of_birth | VARCHAR | 99.1% | AFGHA |  |
 | statue_charge | VARCHAR | 100.0% | 8 USC 1325 |  |
-| border | VARCHAR | 99.5% | CB |  |
+| border | VARCHAR | 98.8% | CB |  |
 | apprehension_time | VARCHAR | 99.5% | 00:00:00 |  |
 | charge_code_statue_code | VARCHAR | 99.7% | 18 USC 1001 |  |
 | suspected_gang_member | VARCHAR | 100.0% | (b)(7)( E) |  |
-| most_recent_prior_entry_date_time | VARCHAR | 99.8% | 1980-01-01 12:00:00 |  |
+| most_recent_prior_entry_date_time | VARCHAR | 99.5% | 1979-12-01 06:00:00 |  |
 | landmark | VARCHAR | 99.5% | (b)(7)( E) |  |
+| agent_hash_id | VARCHAR | 100.0% |  |  |
+| alien_number | VARCHAR | 100.0% |  |  |
+| nationality_of_children | VARCHAR | 100.0% | BOLIVIA |  |
+| num_children | INTEGER | 100.0% | 1 |  |
+| sector_of_booked_out | VARCHAR | 99.8% | BBT |  |
+| currency_seized_during_app | VARCHAR | 99.4% | 1197 |  |
+| curency_seized_during_app | VARCHAR | 99.9% | N |  |
+| drugs_seized_during_app | VARCHAR | 99.3% | N |  |
+| type_of_drugs_seized_during_app | VARCHAR | 99.9% | 0.4 GRAMS METHAMPHETAMINE |  |
+| referred_for_prosecution_under_8_usc_1325_or_8_usc_1326 | VARCHAR | 99.5% | 8 USC 1325 |  |
+| state | VARCHAR | 99.5% | Arizona |  |
+| mpp_indicator | VARCHAR | 99.3% | N |  |
+| spp_program | VARCHAR | 99.9% | HARP |  |
+| latitude | VARCHAR | 100.0% |  |  |
+| arrest_at_checkpoint | VARCHAR | 99.5% | N |  |
+| time_in_us | VARCHAR | 99.4% | 1-1 |  |
+| smuggled_cost | VARCHAR | 99.8% | 0 |  |
+| earliest_encounter_date | TIMESTAMP | 99.4% | 1998-10-02 00:00:00 |  |
+| citizenship_1 | VARCHAR | 99.9% | AFGHANISTAN |  |
+| city_of_residence | VARCHAR | 99.9% | 102 |  |
 
 ## apprehensions_origin
 
@@ -115,52 +135,55 @@ Rows: 16,719,589
 
 ## encounters
 
-Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2024
+Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2025
 
-Rows: 7,164,459
+Rows: 7,418,573
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | event_datetime | TIMESTAMP | 0.0% | 2009-10-01 00:01:00 |  |
 | border | VARCHAR | 0.0% | BORDER |  |
-| sector | VARCHAR | 1.7% | APPREHENSION
+| sector | VARCHAR | 1.6% | APPREHENSION
 SECTOR | Border Patrol sector (apprehensions/encounters) |
-| state | VARCHAR | 70.2% | (b)(7)( E) |  |
-| latitude | VARCHAR | 68.5% | (b)(7)( E) |  |
+| state | VARCHAR | 71.2% | (b)(7)( E) |  |
+| latitude | VARCHAR | 69.6% | (b)(7)( E) |  |
 | disposition | VARCHAR | 0.0% | ADMDPT |  |
 | mpp_indicator | VARCHAR | 0.0% | MPP_INDICATOR (Y/N) |  |
-| spp_program | VARCHAR | 98.1% | ACA_GUAT |  |
-| citizenship | VARCHAR | 0.0% | AFGHANISTAN |  |
-| num_previous_encounters | INTEGER | 11.7% | 0 |  |
+| spp_program | VARCHAR | 98.2% | ACA_GUAT |  |
+| citizenship | VARCHAR | 0.0% | AFGHA |  |
+| num_previous_encounters | INTEGER | 11.3% | 0 |  |
 | most_recent_prior_encounter_datetime | TIMESTAMP | 11.7% | 2009-10-01 00:00:00 |  |
 | earliest_encounter_date | TIMESTAMP | 11.7% | 1998-10-01 00:00:00 |  |
-| ces_indicator | VARCHAR | 0.0% | CES(Y/N) |  |
-| uac_indicator | VARCHAR | 93.5% | N |  |
+| ces_indicator | VARCHAR | 3.4% | CES(Y/N) |  |
+| uac_indicator | VARCHAR | 93.8% | N |  |
 | gang_indicator | VARCHAR | 100.0% | (b)(7)( E) |  |
 | drugs_seized_during_apprehension | VARCHAR | 0.0% | DRUGS SEIZED 
 DURING APPREHENSION (Y/N) |  |
-| type_of_drugs_seized_during_apprehension | VARCHAR | 99.8% | CAP, MAR |  |
-| marital_status | VARCHAR | 27.0% | Divorced |  |
-| age | INTEGER | 0.0% | 0 |  |
-| juvenile | VARCHAR | 0.0% | ADULT OR JUVENILE |  |
-| country_of_residence | VARCHAR | 30.3% | AFGHANISTAN |  |
-| smuggled_cost | VARCHAR | 92.2% | 0 |  |
-| referred_for_prosecution | VARCHAR | 0.0% | Not referred |  |
-| statute_charge | VARCHAR | 14.5% | 10 USC 164C |  |
+| type_of_drugs_seized_during_apprehension | VARCHAR | 99.8% | AMPHETAMINE |  |
+| marital_status | VARCHAR | 27.3% | D |  |
+| age | INTEGER | 0.7% | 0 |  |
+| juvenile | VARCHAR | 0.7% | ADULT OR JUVENILE |  |
+| country_of_residence | VARCHAR | 30.3% | AFGHA |  |
+| smuggled_cost | VARCHAR | 92.5% | 0 |  |
+| referred_for_prosecution | VARCHAR | 3.4% | Not referred |  |
+| statute_charge | VARCHAR | 17.4% | 10 USC 164C |  |
 | gender | VARCHAR | 0.0% | Female |  |
-| time_in_us | VARCHAR | 8.3% | 1 month to 1 year |  |
-| num_children_and_nationality | VARCHAR | 75.0% | ! EL SALVADOR |  |
+| time_in_us | VARCHAR | 8.8% | 1 month to 1 year |  |
+| num_children_and_nationality | VARCHAR | 75.5% | ! EL SALVADOR |  |
 | arrest_at_checkpoint | VARCHAR | 0.0% | ARREST_AT_CHECKPOINT (Y/N) |  |
-| city_of_residence | VARCHAR | 44.2% |  Ciudad de Quito, |  |
+| city_of_residence | VARCHAR | 43.1% |   Lindenwold |  |
 | currency_seiz_during_app | VARCHAR | 100.0% | (b)(7)( E) |  |
 | source_file | VARCHAR | 0.0% | 2009-10-01_2010-09-30_181.xlsx | FOIA release file the row came from; joins to _files.source_file |
-| source_sheet | VARCHAR | 0.0% | FY23 Q1 |  |
+| source_sheet | VARCHAR | 0.0% | FY2025 |  |
 | window_start | VARCHAR | 0.0% | 2009-10-01 |  |
 | window_end | VARCHAR | 0.0% | 2010-09-30 |  |
-| demographic | VARCHAR | 6.5% | DEMOGRAPHIC |  |
-| final_bookout_datetime | TIMESTAMP | 26.0% | 2013-10-01 08:24:42 |  |
-| transferred_to_group | VARCHAR | 26.0% | BKT |  |
-| sector_of_booked_out | VARCHAR | 64.8% | (b)(7)( E) |  |
+| demographic | VARCHAR | 6.2% | DEMOGRAPHIC |  |
+| final_bookout_datetime | TIMESTAMP | 25.1% | 2013-10-01 08:24:42 |  |
+| transferred_to_group | VARCHAR | 25.1% | BKT |  |
+| sector_of_booked_out | VARCHAR | 66.0% | (b)(7)( E) |  |
+| apprehension_time | VARCHAR | 96.6% | 00:00:00 |  |
+| criminal_conviction | VARCHAR | 99.9% | Y |  |
+| statue_charge | VARCHAR | 97.4% | 18 USC 1001 |  |
 
 ## inadmissibles
 
@@ -183,7 +206,7 @@ Rows: 11,591,432
 | presented_to_ausa | VARCHAR | 98.5% | (b)(7)( E) |  |
 | charge | VARCHAR | 13.2% | 10 USC 164C-COMMAND AUTH. COMBATANT COMMANDERS |  |
 | duplicate_subject_indicator | VARCHAR | 44.5% | #MULTIVALUE |  |
-| entry_status | VARCHAR | 0.0% | ASYLEE |  |
+| status_at_entry | VARCHAR | 0.0% | ASYLEE |  |
 | gender | VARCHAR | 0.0% | F - FEMALE |  |
 | country_name | VARCHAR | 19.6% | AFGHANISTAN |  |
 | transferred_to_group | VARCHAR | 69.3% | FEDERAL/STATE/LOCAL FACILITY |  |
@@ -312,7 +335,7 @@ Rows: 5,634,463
 | marital_status | VARCHAR | 61.8% | DIVORCED |  |
 | event_datetime | TIMESTAMP | 0.0% | 2020-04-01 01:40:48 |  |
 | field_office_name | VARCHAR | 0.0% | ATLANTA | OFO field office (inadmissibles) |
-| entry_status | VARCHAR | 0.0% | ASYLEE |  |
+| status_at_entry | VARCHAR | 0.0% | ASYLEE |  |
 | event_reason | VARCHAR | 16.1% | ADMINISTRATIVE ALIEN SMUGGLING |  |
 | disposition | VARCHAR | 0.0% | ABSCONDER |  |
 | transferred_to_group | VARCHAR | 76.1% | FEDERAL/STATE/LOCAL FACILITY |  |
