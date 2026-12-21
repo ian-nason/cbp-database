@@ -22,4 +22,4 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.uv.sources]
-datapond-build = { git = "https://github.com/datapond-db/datapond-build", rev = "b3d2ccabc68d4f644402fab015f938cefad878ff" }  # 0.1.5: publish_release with exact-identity verification
+datapond-build = { git = "https://github.com/datapond-db/datapond-build", rev = "4d4972aaf901970ad2714e665b3064aa8d729a2f" }  # 0.1.6 (tag v0.1.6): construction receipts, durable viewer: false, substantive table counts

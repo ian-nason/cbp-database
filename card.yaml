@@ -12,7 +12,8 @@ intro: |
   Data Project through FOIA litigation: Border Patrol apprehensions (FY2008-Sep 2026),
   apprehensions with place of birth (FY2000-FY2022), encounters (FY2010-FY2018 and
   FY2023-FY2025), Office of Field Operations inadmissibility events at ports of entry
-  (CY2014-Jan 2026), Title 42 expulsions and CBP One appointments. 130 release files
+  (CY2014-Jan 2026 and Sep-Oct 2026; Feb-Aug 2026 not yet released), Title 42
+  expulsions and CBP One appointments. 132 release files
   harmonised into one schema per record type; overlapping release windows resolved
   into a non-overlapping base tiling (see `_files`).
 quick_start_sql: |

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Build cbp.duckdb from the Deportation Data Project's CBP FOIA releases.
 
-Source: the Deportation Data Project's CBP FOIA releases (130 xlsx files, listed
+Source: the Deportation Data Project's CBP FOIA releases (132 xlsx files, listed
 in releases.json with their DDP-reported windows). 121 files were pinned from the
 Box links on https://deportationdata.org/data/cbp.html; since that page became
 browser-gated, 9 newer files (Jan-Sep 2026 apprehensions, FY2025 encounters) are
 pinned from the public GitHub repo https://github.com/deportationdata/cbp via
-its git-LFS media URLs. Six record types become six tables:
+its git-LFS media URLs, and 2 newer OFO inadmissibles files (Sep and Oct 2026,
+not mirrored on GitHub) are pinned from the same public Box download endpoint
+as the original 121. Six record types become six tables:
 
     apprehensions          Border Patrol apprehensions, FY2008 - Sep 2026 (annual/quarterly/monthly files)
     apprehensions_origin   Border Patrol apprehensions with place of birth, FY2000 - FY2022
     encounters             Border Patrol encounters, FY2010 - FY2018 and FY2023 - FY2025
-    inadmissibles          Office of Field Operations "deemed inadmissible" events, CY2014 - Jan 2026
+    inadmissibles          Office of Field Operations "deemed inadmissible" events, CY2014 - Jan 2026 and Sep - Oct 2026
     title42_expulsions     Title 42 expulsions, FY2020 - FY2022
     cbp_one                CBP One appointments (individual-level extract, Jan - Oct 2023)
     cbp_one_monthly        CBP One monthly aggregates by port (five overlapping extracts)
@@ -57,7 +59,7 @@ TABLE_DESCRIPTIONS = {
     "apprehensions": "Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Sep 2026; monthly gaps where CBP has not yet released data)",
     "apprehensions_origin": "Border Patrol apprehensions with place of birth (country/state/city), one row per apprehension, FY2000 - FY2022",
     "encounters": "Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2025",
-    "inadmissibles": "Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Jan 2026",
+    "inadmissibles": "Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Jan 2026 and Sep - Oct 2026 (Feb - Aug 2026 not yet released by CBP)",
     "title42_expulsions": "Title 42 expulsions by Border Patrol, one row per expulsion, FY2020 - FY2022",
     "cbp_one": "CBP One app appointments at ports of entry, individual-level extract, Jan 12 - Oct 31 2023",
     "cbp_one_monthly": "CBP One monthly appointment counts by port of entry and citizenship (five overlapping FOIA extracts; see source_file)",
@@ -166,7 +168,8 @@ INT_COLS = {"age", "num_previous_encounters", "num_children", "num_people_per_ev
 # Files that are NOT part of the base tiling (their rows go to <table>_superseded).
 # Keyed by local file name; reasons documented for the README.
 SUPERSEDED = {
-    # inadmissibles: annual CY files 2014-2024 + 2025-01..05 (015) + 2025-06..09-06 (019) + 2025-09..2026-01 (024) are canonical
+    # inadmissibles: annual CY files 2014-2024 + 2025-01..05 (015) + 2025-06..09-06 (019) + 2025-09..2026-01 (024)
+    # + 2026-09 (026) + 2026-10 (027) are canonical; CBP has released nothing for Feb-Aug 2026
     "2020-04-01_2022-03-31_134.xlsx": "overlaps CY2020-2022 annual files",
     "2022-04-01_2022-04-30_133.xlsx": "inside CY2022 annual file",
     "2022-07-01_2023-02-28_124.xlsx": "overlaps CY2022/CY2023 annual files",
@@ -202,12 +205,29 @@ CBP_ONE_INDIVIDUAL = "2023-01-12_2023-10-31_118.xlsx"
 
 
 # Per-file header fixes applied before ALIASES (keyed on the normalised raw header).
+# A None value DROPS the column; used only where the column was verified (offline,
+# see evidence/source-manifest-*.json) to be a 100% exact duplicate of another
+# column in the same file, or fully redacted with its only live cell a report footer.
 # In the redacted Jan-Mar 2026 file, "Nationality" sits next to "#of Children in
 # Event" and holds the accompanying children's nationality (5.5% filled), while
 # "Citizenship" holds the subject's; the global nationality->citizenship alias
 # would swap them.
 FILE_COLUMN_OVERRIDES = {
     "2026-01-01_2026-03-31_010.xlsx": {"nationality": "nationality_of_children"},
+    # Sep/Oct 2026 inadmissibles carry BOTH "Disposition" and "Disposition Name"
+    # (verified identical on every row); without the drop, the alias would collide
+    # and invent a disposition_1 column.
+    "2026-09-01_2026-09-30_026.xlsx": {
+        "disposition_name": None,          # 100% identical to "Disposition"
+        "alien_file_number": None,         # fully redacted; only live cell is a "Count:" footer
+        "sigma_subject_person_id": None,   # fully redacted; only live cell is the footer's count
+    },
+    "2026-10-01_2026-10-31_027.xlsx": {
+        "disposition_name": None,          # 100% identical to "Disposition"
+        "custody_date_time_out_1": None,   # repeated "Custody Date/Time Out (Latest)", 100% identical
+        "alien_file_number": None,         # fully redacted; dropping it removes a stray all-redacted row
+        "sigma_subject_person_id": None,   # fully redacted (same stray row)
+    },
 }
 
 
@@ -236,16 +256,20 @@ def read_sheet(path: Path, sheet: str) -> pd.DataFrame | None:
     df = df.loc[:, [c for c in df.columns if not str(c).startswith("Unnamed")]]
     if df.shape[1] < 3 or len(df) == 0:
         return None
-    # normalise + de-duplicate column names
+    # normalise + de-duplicate column names; a None override drops the column
     overrides = FILE_COLUMN_OVERRIDES.get(path.name)
-    cols, seen = [], {}
-    for c in df.columns:
-        n = norm(c, overrides) or "col"
+    cols, keep, seen = [], [], {}
+    for i, c in enumerate(df.columns):
+        n = norm(c, overrides)
+        if n is None:
+            continue
+        n = n or "col"
         if n in seen:
             seen[n] += 1; n = f"{n}_{seen[n]}"
         else:
             seen[n] = 0
-        cols.append(n)
+        cols.append(n); keep.append(i)
+    df = df.iloc[:, keep]
     df.columns = cols
     df = df.dropna(how="all")
     return df
@@ -349,8 +373,8 @@ def run_validation(con) -> int:
              "SELECT COUNT(event_datetime) * 1.0 / COUNT(*) FROM apprehensions", lambda v: v > 0.98, lambda v: f"{v:.2%}")
     ck.query(con, "inadmissibles event_datetime parsed (> 98%)",
              "SELECT COUNT(event_datetime) * 1.0 / COUNT(*) FROM inadmissibles", lambda v: v > 0.98, lambda v: f"{v:.2%}")
-    ck.query(con, "inadmissibles latest event in 2026",
-             "SELECT MAX(event_datetime) FROM inadmissibles", lambda d: str(d) >= "2026-01-01", str)
+    ck.query(con, "inadmissibles latest event in Oct 2026",
+             "SELECT MAX(event_datetime) FROM inadmissibles", lambda d: str(d) >= "2026-10-01", str)
     ck.query(con, "apprehensions latest event in Sep 2026",
              "SELECT MAX(event_datetime) FROM apprehensions", lambda d: str(d) >= "2026-09-01", str)
     ck.query(con, "encounters latest event in Sep 2025 (FY2025 file)",

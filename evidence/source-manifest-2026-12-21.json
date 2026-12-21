@@ -1,0 +1,36 @@
+{
+ "dataset": "cbp",
+ "refresh": "run-20261221-fable cbp-inadmissibles",
+ "previous_manifests": [
+  "evidence/source-manifest-2026-12-20.json (9 GitHub-LFS raws of the Dec 20 refresh, committed in this repo; the original 121 Box raws are pinned in download_list.tsv/releases.json)"
+ ],
+ "upstream": {
+  "share": "https://ucla.app.box.com/s/9d8qnnduhus4bd5mwqt7l95kz34fic2v (UCLA Box share behind deportationdata.org/data/cbp.html)",
+  "note": "deportationdata.org/data/cbp.html still answers 403 to non-browser clients (verified 2026-12-21T03:00:41Z, plain curl, default identification). The two new OFO inadmissibles files were fetched directly from the public Box download endpoint already used for the 121 pinned raws, with plain curl and default identification. The deportationdata/cbp GitHub repo (HEAD 10c71137, 2026-12-14) carries only the USBP apprehensions/encounters pipelines; its README states the OFO inadmissibles pipeline is still in progress, so there is no GitHub mirror for these files. File IDs and coverage windows come from the independent browser inventory check of 2026-12-20 (codex-audit-20261220/browser-source-checks.md): the site table lists exactly two inadmissibles releases newer than Jan 2026 (Sep 2026 ~40K, Oct 2026 ~39K); no Feb-Aug 2026 inadmissibles release exists upstream."
+ },
+ "new_files": [
+  {
+   "local": "inadmissibles/2026-09-01_2026-09-30_026.xlsx",
+   "upstream_name": "ofo_inadmissible_september_2026_raw.xlsx",
+   "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868993561",
+   "bytes": 6312909,
+   "sha256": "c5ffff8fcb6fa3f7cb814cc78f465c27b9fea52a2ae8ffb4801649a4b8e504e5",
+   "retrieved_at": "2026-12-21T03:03:42Z",
+   "verification": "Content-Disposition filename ofo_inadmissible_september_2026_raw.xlsx; sheet 'Title 8 Details' 40,802 rows (DDP table lists 40K) incl. one 'Count:' footer row; event_datetime min 2026-09-01 00:00:54, max 2026-09-30 23:55:13"
+  },
+  {
+   "local": "inadmissibles/2026-10-01_2026-10-31_027.xlsx",
+   "upstream_name": "ofo_inadmissible_october_2026_raw.xlsx",
+   "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868250063",
+   "bytes": 6112813,
+   "sha256": "fcad9865a0067dc6c74561db6622111c46dd2df25af6c6a72a0e02e7dc7a2095",
+   "retrieved_at": "2026-12-21T03:03:55Z",
+   "verification": "Content-Disposition filename ofo_inadmissible_october_2026_raw.xlsx; sheet 'Title 8 Details' 38,773 rows (DDP table lists 39K); event_datetime min 2026-10-01 00:18:00, max 2026-10-31 23:54:23"
+  }
+ ],
+ "qa": {
+  "duplicate_columns_verified": "In both files 'Disposition Name' equals 'Disposition' on 100.0000% of rows; in the Oct file the second 'Custody Date/Time Out (Latest)' column equals the first on 100.0000% of rows. These verified duplicates are dropped per-file via FILE_COLUMN_OVERRIDES (None = drop).",
+  "redacted_id_columns": "Created By (HashID), Approving Supervisor (HashID), Port Name (Code), Alien File Number, SIGMA Subject/Person ID and Sigma Event ID are fully (b)(6)/(b)(7) redacted in both files. Alien File Number and SIGMA Subject/Person ID are dropped per-file in both: in the Sep file their only non-redacted cells are a 'Count: 18724' report footer row, and in the Oct file one stray row holds redaction markers in just those two columns; with the drop each stray row is all-NaN and falls out. Loaded rows: Sep 40,801 of 40,802 raw; Oct 38,772 of 38,773 raw; every loaded row has a parseable event_datetime.",
+  "coverage_gap": "Feb-Aug 2026 inadmissibles have not been released by CBP/DDP as of 2026-12-21; coverage is CY2014 - Jan 2026 plus Sep - Oct 2026."
+ }
+}
