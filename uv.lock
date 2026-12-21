@@ -43,7 +43,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "datapond-build", git = "https://github.com/datapond-db/datapond-build?tag=v0.1.0" },
+    { name = "datapond-build", git = "https://github.com/datapond-db/datapond-build?rev=b3d2ccabc68d4f644402fab015f938cefad878ff" },
     { name = "duckdb", specifier = ">=1.0" },
     { name = "huggingface-hub" },
     { name = "openpyxl" },
@@ -229,8 +229,8 @@ wheels = [
 
 [[package]]
 name = "datapond-build"
-version = "0.1.0"
-source = { git = "https://github.com/datapond-db/datapond-build?tag=v0.1.0#81555ab8c9ed5771565ba2ed2314b232ee42a992" }
+version = "0.1.5"
+source = { git = "https://github.com/datapond-db/datapond-build?rev=b3d2ccabc68d4f644402fab015f938cefad878ff#b3d2ccabc68d4f644402fab015f938cefad878ff" }
 dependencies = [
     { name = "duckdb" },
     { name = "huggingface-hub" },
