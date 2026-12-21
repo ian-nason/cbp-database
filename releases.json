@@ -4777,5 +4777,33 @@
   "size": "56 MB",
   "ext": "xlsx",
   "local": "apprehensions_origin/1999-10-01_2000-09-30_194.xlsx"
+ },
+ {
+  "table": 0,
+  "idx": 26,
+  "Type": "Deemed inadmissible",
+  "Start": "2026-09-01",
+  "End": "2026-09-30",
+  "Records": "40K",
+  "Source": "<a href='https://www.cbp.gov/newsroom/accountability-and-transparency/foia-reading-room'>CBP</a>",
+  "column_names": null,
+  "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868993561",
+  "size": "6 MB",
+  "ext": "xlsx",
+  "local": "inadmissibles/2026-09-01_2026-09-30_026.xlsx"
+ },
+ {
+  "table": 0,
+  "idx": 27,
+  "Type": "Deemed inadmissible",
+  "Start": "2026-10-01",
+  "End": "2026-10-31",
+  "Records": "39K",
+  "Source": "<a href='https://www.cbp.gov/newsroom/accountability-and-transparency/foia-reading-room'>CBP</a>",
+  "column_names": null,
+  "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868250063",
+  "size": "6 MB",
+  "ext": "xlsx",
+  "local": "inadmissibles/2026-10-01_2026-10-31_027.xlsx"
  }
 ]
