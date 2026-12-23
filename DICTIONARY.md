@@ -187,43 +187,43 @@ DURING APPREHENSION (Y/N) |  |
 
 ## inadmissibles
 
-Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Jan 2026 and Sep - Oct 2026 (Feb - Aug 2026 not yet released by CBP)
+Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Oct 2026
 
-Rows: 11,671,005
+Rows: 11,965,625
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| calendar_year | INTEGER | 2.6% | 2014 |  |
+| calendar_year | INTEGER | 2.5% | 2014 |  |
 | event_datetime | TIMESTAMP | 0.0% | 2014-01-01 00:01:43 |  |
 | final_bookout_datetime | TIMESTAMP | 12.1% | 1914-09-20 09:13:00 |  |
 | disposition | VARCHAR | 0.0% | ABSCONDER |  |
 | mode_of_transport | VARCHAR | 0.0% | AIR |  |
-| north_south_indicator | VARCHAR | 34.2% | N |  |
+| north_south_indicator | VARCHAR | 34.7% | N |  |
 | citizenship | VARCHAR | 0.0% | AFGHANISTAN |  |
 | fmua_uac_am_single | VARCHAR | 0.0% | AM |  |
 | age | INTEGER | 0.0% | -1 |  |
 | country_of_birth | VARCHAR | 0.0% | AFGHANISTAN |  |
-| presented_to_ausa | VARCHAR | 98.5% | (b)(7)( E) |  |
-| charge | VARCHAR | 13.2% | 10 USC 164C-COMMAND AUTH. COMBATANT COMMANDERS |  |
-| duplicate_subject_indicator | VARCHAR | 44.5% | #MULTIVALUE |  |
+| presented_to_ausa | VARCHAR | 98.4% | (b)(7)( E) |  |
+| charge | VARCHAR | 13.3% | 10 USC 164C-COMMAND AUTH. COMBATANT COMMANDERS |  |
+| duplicate_subject_indicator | VARCHAR | 44.7% | #MULTIVALUE |  |
 | status_at_entry | VARCHAR | 0.0% | ASYLEE |  |
 | gender | VARCHAR | 0.0% | F - FEMALE |  |
-| country_name | VARCHAR | 19.6% | AFGHANISTAN |  |
-| transferred_to_group | VARCHAR | 69.0% | FEDERAL/STATE/LOCAL FACILITY |  |
+| country_name | VARCHAR | 19.7% | AFGHANISTAN |  |
+| transferred_to_group | VARCHAR | 68.1% | FEDERAL/STATE/LOCAL FACILITY |  |
 | gang_affiliation_name | VARCHAR | 100.0% | (b)(7)( E) |  |
 | gang_affiliation_comments | VARCHAR | 100.0% | (b)(7)( E) |  |
 | field_office_name | VARCHAR | 0.0% | ATLANTA | OFO field office (inadmissibles) |
-| state | VARCHAR | 12.1% | (b)(7)( E) |  |
-| marital_status | VARCHAR | 31.8% | DIVORCED |  |
-| destination_address_in_u_s | VARCHAR | 96.7% | (b)(6)(b)(7)( C) |  |
+| state | VARCHAR | 11.8% | (b)(7)( E) |  |
+| marital_status | VARCHAR | 32.2% | DIVORCED |  |
+| destination_address_in_u_s | VARCHAR | 96.8% | (b)(6)(b)(7)( C) |  |
 | source_file | VARCHAR | 0.0% | 2014-01-01_2014-12-31_167.xlsx | FOIA release file the row came from; joins to _files.source_file |
 | source_sheet | VARCHAR | 0.0% | 2014 |  |
 | window_start | VARCHAR | 0.0% | 2014-01-01 |  |
 | window_end | VARCHAR | 0.0% | 2014-12-31 |  |
-| calendar_month | VARCHAR | 17.6% | 2017-01-01 00:00:00 |  |
-| credible_fear_indicator | VARCHAR | 95.1% | NO |  |
-| event_reason | VARCHAR | 95.1% | ADMINISTRATIVE ALIEN SMUGGLING |  |
-| person_count | INTEGER | 97.4% | 1 |  |
+| calendar_month | VARCHAR | 17.2% | 2017-01-01 00:00:00 |  |
+| credible_fear_indicator | VARCHAR | 92.7% | NO |  |
+| event_reason | VARCHAR | 92.7% | ADMINISTRATIVE ALIEN SMUGGLING |  |
+| person_count | INTEGER | 97.5% | 1 |  |
 | approving_supervisor | VARCHAR | 100.0% |  |  |
 | alien_file_number | VARCHAR | 100.0% |  |  |
 | subject_key | VARCHAR | 100.0% |  | CBP anonymized person key where released (2021+ files only); not stable across releases |
