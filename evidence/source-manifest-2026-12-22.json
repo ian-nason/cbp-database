@@ -1,0 +1,75 @@
+{
+  "dataset": "cbp",
+  "refresh": "run-20261222-fable cbp-repair (Feb-Aug 2026 inadmissibles gap fill)",
+  "new_files": [
+    {
+      "local": "inadmissibles/2026-02-01_2026-03-31_028.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631857142578",
+      "upstream_name": "ofo_inadmissibles_february_1_2026_through_march_31_2026_raw.xlsx",
+      "bytes": 11039790,
+      "sha256": "61f548ecba812e09e5dfda2e599f8ae6274b2ba77b6a4167fca2177442c39997",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the independent audit lock (codex-audit-20261221/cbp-workbook-validation.json, retrieved 2026-12-22T23:02Z); sheet 'Title 8 Details' header on row 2, 75,540 data rows, all with parseable Event Created Datetime; min 2026-02-01 00:00:13, max 2026-03-31 23:58:01; Feb 35,604 + Mar 39,936 rows"
+    },
+    {
+      "local": "inadmissibles/2026-04-01_2026-04-30_029.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868340513",
+      "upstream_name": "ofo_inadmissibles_april_12026_through_april_30_2026_raw.xlsx",
+      "bytes": 6198767,
+      "sha256": "12c835b04bb29088cec862afa3335e65eacbccae4cd025909b8ff6c258ffcef1",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the audit lock; header row 2, 41,295 data rows, all dated; min 2026-04-01 00:02:05, max 2026-04-30 23:57:57"
+    },
+    {
+      "local": "inadmissibles/2026-05-01_2026-05-31_030.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631869139696",
+      "upstream_name": "ofo_inadmissibles_may_2026_raw.xlsx",
+      "bytes": 6476563,
+      "sha256": "7a4fe383a41712d1395b6214f7c7fa69b59973b529155b1a391fe03f39253eac",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the audit lock; header on row 1 (no banner row, unlike the other five), 43,060 data rows, all dated; min 2026-05-01 00:00:39, max 2026-05-31 23:59:26 (the upstream listing says through May 30 but the data reach May 31)"
+    },
+    {
+      "local": "inadmissibles/2026-06-01_2026-06-30_031.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631864121346",
+      "upstream_name": "ofo_inadmissible_june_2026_raw.xlsx",
+      "bytes": 6299756,
+      "sha256": "7f43bad62dc7c624f9fd430851293e79de863593bc4a034205566e64c3ed6fb9",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the audit lock; header row 2 ('Data as of 07/01/2026' banner), 41,899 data rows, all dated; min 2026-06-01 00:03:50, max 2026-06-30 23:47:23"
+    },
+    {
+      "local": "inadmissibles/2026-07-01_2026-07-31_032.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631859875683",
+      "upstream_name": "ofo_inadmissible_july_2026_raw.xlsx",
+      "bytes": 12503387,
+      "sha256": "176586aab7e674806006c0629de6d3af584747dbf45b08a7ea61e8b7d72daae6",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the audit lock; header row 2; the sheet is padded to Excel's 1,048,576-row maximum: 45,368 data rows with Event Created Datetime (min 2026-07-01 00:00:40, max 2026-07-31 23:57:47) plus 1,003,206 filler rows whose only content is the redaction marker '(b)(6)(b)(7)(C)' in 'Destination Address in U.S.'; that column holds the same marker on every data row too, so it is dropped per-file, which removes the filler rows and loses no data"
+    },
+    {
+      "local": "inadmissibles/2026-08-01_2026-08-31_033.xlsx",
+      "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631860457077",
+      "upstream_name": "ofo_inadmissible_august_2026_raw.xlsx",
+      "bytes": 7173278,
+      "sha256": "153fb8e9df44a10040e79d251078451f642afe07e90967a7da8717cb754f2ddd",
+      "retrieved_at": "2026-12-22T23:26:00Z",
+      "verification": "sha256 and bytes match the audit lock; header row 2 ('Data as of 09/01/2026' banner), 47,458 data rows, all dated; min 2026-08-01 00:00:42, max 2026-08-31 23:58:52"
+    }
+  ],
+  "previous_manifests": [
+    "evidence/source-manifest-2026-12-21.json (Sep and Oct 2026 inadmissibles)",
+    "evidence/source-manifest-2026-12-20.json (9 GitHub-LFS raws of the Dec 20 refresh; the original 121 Box raws are pinned in download_list.tsv/releases.json)"
+  ],
+  "qa": {
+    "coverage": "With these six files the inadmissibles base tiling is continuous from CY2014 through October 2026: Feb-Aug 2026 adds 294,620 rows on all 212 days (Feb 35,604; Mar 39,936; Apr 41,295; May 43,060; Jun 41,899; Jul 45,368; Aug 47,458).",
+    "duplicate_columns_verified": "Apr, May, Jun, Jul and Aug carry both 'Disposition' and 'Disposition Name', verified identical on 100.0000% of rows in each file; 'Disposition Name' is dropped per-file via FILE_COLUMN_OVERRIDES. The Feb-Mar file has no 'Disposition Name' column.",
+    "redacted_id_columns": "Created By (HashID), Approving Supervisor (HashID), Alien File Number, SIGMA Subject/Person ID and Sigma Event ID are fully (b)(6)/(b)(7) redacted in all six files; they contain no footer rows (unlike Sep/Oct 2026), so they are kept and become all-NULL columns through the normal redaction-to-NULL cast.",
+    "overlap_with_f_2150886486591": "The Sep 2025 - Jan 2026 release (2025-09-01_2026-01-31_024.xlsx) ends at event_datetime 2026-01-31 23:57:56 and the Feb-Mar 2026 file starts at 2026-02-01 00:00:13; the windows do not overlap and no trim is needed.",
+    "boundaries": "No row in any of the six files falls before 2026-02-01 or after 2026-08-31 23:58:52."
+  },
+  "upstream": {
+    "note": "deportationdata.org/data/cbp.html still answers 403 to non-browser clients (verified 2026-12-22, plain curl, default identification), so the six files were fetched directly from the public UCLA Box download endpoint already used for the 121 pinned raws, with plain curl and default identification, and verified against the independent 2026-12-22 audit lock (URLs, sha256, bytes, Content-Disposition filenames, header rows and per-month parsed-date controls all match). The deportationdata/cbp GitHub repo (HEAD 10c71137, 2026-12-14, unchanged since the Dec 21 refresh) still carries only the USBP apprehensions (through Sep 2026) and encounters (through FY2025) pipelines, both already ingested; its OFO inadmissibles pipeline is still in progress, so there is no GitHub mirror for these files.",
+    "share": "https://ucla.app.box.com/s/9d8qnnduhus4bd5mwqt7l95kz34fic2v (UCLA Box share behind deportationdata.org/data/cbp.html)"
+  }
+}

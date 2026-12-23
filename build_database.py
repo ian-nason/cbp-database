@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Build cbp.duckdb from the Deportation Data Project's CBP FOIA releases.
 
-Source: the Deportation Data Project's CBP FOIA releases (132 xlsx files, listed
+Source: the Deportation Data Project's CBP FOIA releases (138 xlsx files, listed
 in releases.json with their DDP-reported windows). 121 files were pinned from the
 Box links on https://deportationdata.org/data/cbp.html; since that page became
 browser-gated, 9 newer files (Jan-Sep 2026 apprehensions, FY2025 encounters) are
 pinned from the public GitHub repo https://github.com/deportationdata/cbp via
-its git-LFS media URLs, and 2 newer OFO inadmissibles files (Sep and Oct 2026,
-not mirrored on GitHub) are pinned from the same public Box download endpoint
-as the original 121. Six record types become six tables:
+its git-LFS media URLs, and 8 newer OFO inadmissibles files (Feb-Mar through
+Aug 2026 monthly/bimonthly plus Sep and Oct 2026, not mirrored on GitHub) are
+pinned from the same public Box download endpoint as the original 121. Six
+record types become six tables:
 
     apprehensions          Border Patrol apprehensions, FY2008 - Sep 2026 (annual/quarterly/monthly files)
     apprehensions_origin   Border Patrol apprehensions with place of birth, FY2000 - FY2022
     encounters             Border Patrol encounters, FY2010 - FY2018 and FY2023 - FY2025
-    inadmissibles          Office of Field Operations "deemed inadmissible" events, CY2014 - Jan 2026 and Sep - Oct 2026
+    inadmissibles          Office of Field Operations "deemed inadmissible" events, CY2014 - Oct 2026
     title42_expulsions     Title 42 expulsions, FY2020 - FY2022
     cbp_one                CBP One appointments (individual-level extract, Jan - Oct 2023)
     cbp_one_monthly        CBP One monthly aggregates by port (five overlapping extracts)
@@ -59,7 +60,7 @@ TABLE_DESCRIPTIONS = {
     "apprehensions": "Border Patrol apprehensions between ports of entry, one row per person apprehended (FOIA releases covering Oct 2007 - Sep 2026; monthly gaps where CBP has not yet released data)",
     "apprehensions_origin": "Border Patrol apprehensions with place of birth (country/state/city), one row per apprehension, FY2000 - FY2022",
     "encounters": "Border Patrol encounters (apprehensions with prior-encounter history and seizure fields), FY2010 - FY2018 and Oct 2022 - Sep 2025",
-    "inadmissibles": "Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Jan 2026 and Sep - Oct 2026 (Feb - Aug 2026 not yet released by CBP)",
+    "inadmissibles": "Office of Field Operations events where a person arriving at a port of entry was deemed inadmissible, one row per event, CY2014 - Oct 2026",
     "title42_expulsions": "Title 42 expulsions by Border Patrol, one row per expulsion, FY2020 - FY2022",
     "cbp_one": "CBP One app appointments at ports of entry, individual-level extract, Jan 12 - Oct 31 2023",
     "cbp_one_monthly": "CBP One monthly appointment counts by port of entry and citizenship (five overlapping FOIA extracts; see source_file)",
@@ -169,7 +170,8 @@ INT_COLS = {"age", "num_previous_encounters", "num_children", "num_people_per_ev
 # Keyed by local file name; reasons documented for the README.
 SUPERSEDED = {
     # inadmissibles: annual CY files 2014-2024 + 2025-01..05 (015) + 2025-06..09-06 (019) + 2025-09..2026-01 (024)
-    # + 2026-09 (026) + 2026-10 (027) are canonical; CBP has released nothing for Feb-Aug 2026
+    # + 2026-02..03 (028) + 2026-04 (029) + 2026-05 (030) + 2026-06 (031) + 2026-07 (032) + 2026-08 (033)
+    # + 2026-09 (026) + 2026-10 (027) are canonical
     "2020-04-01_2022-03-31_134.xlsx": "overlaps CY2020-2022 annual files",
     "2022-04-01_2022-04-30_133.xlsx": "inside CY2022 annual file",
     "2022-07-01_2023-02-28_124.xlsx": "overlaps CY2022/CY2023 annual files",
@@ -228,6 +230,24 @@ FILE_COLUMN_OVERRIDES = {
         "alien_file_number": None,         # fully redacted; dropping it removes a stray all-redacted row
         "sigma_subject_person_id": None,   # fully redacted (same stray row)
     },
+    # Feb-Aug 2026 inadmissibles (released late 2026, ingested 2026-12-22). The
+    # Feb-Mar file has no "Disposition Name" column; Apr-Aug carry it and it was
+    # verified 100% identical to "Disposition" on every row, so it is dropped to
+    # keep the alias from inventing a disposition_1 column.
+    "2026-04-01_2026-04-30_029.xlsx": {"disposition_name": None},
+    "2026-05-01_2026-05-31_030.xlsx": {"disposition_name": None},
+    "2026-06-01_2026-06-30_031.xlsx": {"disposition_name": None},
+    # The Jul 2026 sheet is padded to Excel's 1,048,576-row maximum: 1,003,206
+    # filler rows below the data hold the redaction marker "(b)(6)(b)(7)(C)" in
+    # "Destination Address in U.S." and nothing else, so they survive
+    # dropna(how='all'). That column is the same marker on all 45,368 data rows
+    # too (verified: no other value anywhere); dropping it removes the filler
+    # rows and loses no data.
+    "2026-07-01_2026-07-31_032.xlsx": {
+        "disposition_name": None,          # 100% identical to "Disposition"
+        "destination_address_in_u_s": None,  # 100% redaction marker; its removal drops the 1,003,206 filler rows
+    },
+    "2026-08-01_2026-08-31_033.xlsx": {"disposition_name": None},
 }
 
 
@@ -375,6 +395,21 @@ def run_validation(con) -> int:
              "SELECT COUNT(event_datetime) * 1.0 / COUNT(*) FROM inadmissibles", lambda v: v > 0.98, lambda v: f"{v:.2%}")
     ck.query(con, "inadmissibles latest event in Oct 2026",
              "SELECT MAX(event_datetime) FROM inadmissibles", lambda d: str(d) >= "2026-10-01", str)
+    ck.query(con, "inadmissibles Feb-Aug 2026 fully loaded (294,620 rows from the six 2026 gap files)",
+             """SELECT COUNT(*) FROM inadmissibles
+                WHERE event_datetime >= '2026-02-01' AND event_datetime < '2026-09-01'""",
+             lambda n: n == 294620, lambda n: f"{n:,} rows")
+    ck.query(con, "inadmissibles have no empty month Feb 2026 - Oct 2026",
+             """SELECT COUNT(DISTINCT date_trunc('month', event_datetime)) FROM inadmissibles
+                WHERE event_datetime >= '2026-02-01' AND event_datetime < '2026-11-01'""",
+             lambda n: n == 9, lambda n: f"{n} distinct months")
+    ck.query(con, "no 2026 gap-file row leaks outside its window (Feb 1 / Aug 31 boundaries)",
+             """SELECT COUNT(*) FROM inadmissibles
+                WHERE source_file IN ('2026-02-01_2026-03-31_028.xlsx','2026-04-01_2026-04-30_029.xlsx',
+                                      '2026-05-01_2026-05-31_030.xlsx','2026-06-01_2026-06-30_031.xlsx',
+                                      '2026-07-01_2026-07-31_032.xlsx','2026-08-01_2026-08-31_033.xlsx')
+                  AND (event_datetime < '2026-02-01' OR event_datetime >= '2026-09-01')""",
+             lambda n: n == 0, lambda n: f"{n} rows outside window")
     ck.query(con, "apprehensions latest event in Sep 2026",
              "SELECT MAX(event_datetime) FROM apprehensions", lambda d: str(d) >= "2026-09-01", str)
     ck.query(con, "encounters latest event in Sep 2025 (FY2025 file)",
