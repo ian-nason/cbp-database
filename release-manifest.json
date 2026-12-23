@@ -1,10 +1,10 @@
 {
   "attach_file": "cbp.duckdb",
   "build": {
-    "built_at": "2026-12-21T04:30:13Z",
+    "built_at": "2026-12-23T00:06:39Z",
     "command": "DATAPOND_MEMORY_LIMIT=3GB DATAPOND_THREADS=2 uv run python build_database.py",
     "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
-    "git_commit": "34fea47ed39ad8a4d9e226b8785d1d28339845ac"
+    "git_commit": "15deae41c826c1523d697c95715eb91c2d304f5d"
   },
   "coverage": {
     "data_date_range": "2000..2026-10"
@@ -13,25 +13,25 @@
   "dictionary_file": "DICTIONARY.md",
   "files": [
     {
-      "bytes": 1630547968,
+      "bytes": 1638412288,
       "name": "cbp.duckdb",
       "role": "database",
-      "sha256": "06013f594743981525b0b27c76091103a5540ed3c654fcecb57688cf6c156f20"
+      "sha256": "9ed9b53ca25418bea69f35048a0a3950e519809a9d37e7254c706030f930a4bc"
     },
     {
-      "bytes": 18878,
+      "bytes": 18818,
       "name": "DICTIONARY.md",
       "role": "dictionary",
-      "sha256": "8291ab3682d16db965ea282e32cc4eaab555343604f605e6c9e79013bc6a0bf0"
+      "sha256": "6d4395132fa64070e9aa970a797c6782bcb4772cbce1f0a33fda4ba182420997"
     }
   ],
   "hf_repo": "Nason/cbp-database",
   "manifest_version": 1,
   "publication": {
-    "command": "publish_to_hf.py --dictionary DICTIONARY.md --source-manifest evidence/source-manifest-2026-12-21.json --build-receipt evidence/build-receipt-2026-12-21.json --data-date-range 2000..2026-10 --dataset-id cbp --manifest-out release-manifest.json",
+    "command": "publish_to_hf.py --dictionary DICTIONARY.md --source-manifest evidence/source-manifest-2026-12-22.json --build-receipt evidence/build-receipt-2026-12-22.json --data-date-range 2000..2026-10 --dataset-id cbp --manifest-out release-manifest.json",
     "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
-    "git_commit": "8c4020622411bd87942eccd87e716ac21402517e",
-    "published_at": "2026-12-21T04:32:13Z"
+    "git_commit": "0d3dffffc1c468aafe17ada4d176de1fad1caa99",
+    "published_at": "2026-12-23T01:43:13Z"
   },
   "rights": {
     "license": "cc0-1.0",
@@ -45,64 +45,103 @@
       "cbp_one": 323686,
       "cbp_one_monthly": 27731,
       "encounters": 7418573,
-      "inadmissibles": 11671005,
+      "inadmissibles": 11965625,
       "inadmissibles_superseded": 5634463,
       "title42_expulsions": 1976471
     },
     "tables": 8,
-    "total_rows": 51771062
+    "total_rows": 52065682
   },
   "sources": {
     "dataset": "cbp",
     "new_files": [
       {
-        "bytes": 6312909,
-        "local": "inadmissibles/2026-09-01_2026-09-30_026.xlsx",
-        "retrieved_at": "2026-12-21T03:03:42Z",
-        "sha256": "c5ffff8fcb6fa3f7cb814cc78f465c27b9fea52a2ae8ffb4801649a4b8e504e5",
-        "upstream_name": "ofo_inadmissible_september_2026_raw.xlsx",
-        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868993561",
-        "verification": "Content-Disposition filename ofo_inadmissible_september_2026_raw.xlsx; sheet 'Title 8 Details' 40,802 rows (DDP table lists 40K) incl. one 'Count:' footer row; event_datetime min 2026-09-01 00:00:54, max 2026-09-30 23:55:13"
+        "bytes": 11039790,
+        "local": "inadmissibles/2026-02-01_2026-03-31_028.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "61f548ecba812e09e5dfda2e599f8ae6274b2ba77b6a4167fca2177442c39997",
+        "upstream_name": "ofo_inadmissibles_february_1_2026_through_march_31_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631857142578",
+        "verification": "sha256 and bytes match the independent audit lock (codex-audit-20261221/cbp-workbook-validation.json, retrieved 2026-12-22T23:02Z); sheet 'Title 8 Details' header on row 2, 75,540 data rows, all with parseable Event Created Datetime; min 2026-02-01 00:00:13, max 2026-03-31 23:58:01; Feb 35,604 + Mar 39,936 rows"
       },
       {
-        "bytes": 6112813,
-        "local": "inadmissibles/2026-10-01_2026-10-31_027.xlsx",
-        "retrieved_at": "2026-12-21T03:03:55Z",
-        "sha256": "fcad9865a0067dc6c74561db6622111c46dd2df25af6c6a72a0e02e7dc7a2095",
-        "upstream_name": "ofo_inadmissible_october_2026_raw.xlsx",
-        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868250063",
-        "verification": "Content-Disposition filename ofo_inadmissible_october_2026_raw.xlsx; sheet 'Title 8 Details' 38,773 rows (DDP table lists 39K); event_datetime min 2026-10-01 00:18:00, max 2026-10-31 23:54:23"
+        "bytes": 6198767,
+        "local": "inadmissibles/2026-04-01_2026-04-30_029.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "12c835b04bb29088cec862afa3335e65eacbccae4cd025909b8ff6c258ffcef1",
+        "upstream_name": "ofo_inadmissibles_april_12026_through_april_30_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631868340513",
+        "verification": "sha256 and bytes match the audit lock; header row 2, 41,295 data rows, all dated; min 2026-04-01 00:02:05, max 2026-04-30 23:57:57"
+      },
+      {
+        "bytes": 6476563,
+        "local": "inadmissibles/2026-05-01_2026-05-31_030.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "7a4fe383a41712d1395b6214f7c7fa69b59973b529155b1a391fe03f39253eac",
+        "upstream_name": "ofo_inadmissibles_may_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631869139696",
+        "verification": "sha256 and bytes match the audit lock; header on row 1 (no banner row, unlike the other five), 43,060 data rows, all dated; min 2026-05-01 00:00:39, max 2026-05-31 23:59:26 (the upstream listing says through May 30 but the data reach May 31)"
+      },
+      {
+        "bytes": 6299756,
+        "local": "inadmissibles/2026-06-01_2026-06-30_031.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "7f43bad62dc7c624f9fd430851293e79de863593bc4a034205566e64c3ed6fb9",
+        "upstream_name": "ofo_inadmissible_june_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631864121346",
+        "verification": "sha256 and bytes match the audit lock; header row 2 ('Data as of 07/01/2026' banner), 41,899 data rows, all dated; min 2026-06-01 00:03:50, max 2026-06-30 23:47:23"
+      },
+      {
+        "bytes": 12503387,
+        "local": "inadmissibles/2026-07-01_2026-07-31_032.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "176586aab7e674806006c0629de6d3af584747dbf45b08a7ea61e8b7d72daae6",
+        "upstream_name": "ofo_inadmissible_july_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631859875683",
+        "verification": "sha256 and bytes match the audit lock; header row 2; the sheet is padded to Excel's 1,048,576-row maximum: 45,368 data rows with Event Created Datetime (min 2026-07-01 00:00:40, max 2026-07-31 23:57:47) plus 1,003,206 filler rows whose only content is the redaction marker '(b)(6)(b)(7)(C)' in 'Destination Address in U.S.'; that column holds the same marker on every data row too, so it is dropped per-file, which removes the filler rows and loses no data"
+      },
+      {
+        "bytes": 7173278,
+        "local": "inadmissibles/2026-08-01_2026-08-31_033.xlsx",
+        "retrieved_at": "2026-12-22T23:26:00Z",
+        "sha256": "153fb8e9df44a10040e79d251078451f642afe07e90967a7da8717cb754f2ddd",
+        "upstream_name": "ofo_inadmissible_august_2026_raw.xlsx",
+        "url": "https://ucla.app.box.com/index.php?rm=box_download_shared_file&shared_name=9d8qnnduhus4bd5mwqt7l95kz34fic2v&file_id=f_2631860457077",
+        "verification": "sha256 and bytes match the audit lock; header row 2 ('Data as of 09/01/2026' banner), 47,458 data rows, all dated; min 2026-08-01 00:00:42, max 2026-08-31 23:58:52"
       }
     ],
     "previous_manifests": [
-      "evidence/source-manifest-2026-12-20.json (9 GitHub-LFS raws of the Dec 20 refresh, committed in this repo; the original 121 Box raws are pinned in download_list.tsv/releases.json)"
+      "evidence/source-manifest-2026-12-21.json (Sep and Oct 2026 inadmissibles)",
+      "evidence/source-manifest-2026-12-20.json (9 GitHub-LFS raws of the Dec 20 refresh; the original 121 Box raws are pinned in download_list.tsv/releases.json)"
     ],
     "qa": {
-      "coverage_gap": "Feb-Aug 2026 inadmissibles have not been released by CBP/DDP as of 2026-12-21; coverage is CY2014 - Jan 2026 plus Sep - Oct 2026.",
-      "duplicate_columns_verified": "In both files 'Disposition Name' equals 'Disposition' on 100.0000% of rows; in the Oct file the second 'Custody Date/Time Out (Latest)' column equals the first on 100.0000% of rows. These verified duplicates are dropped per-file via FILE_COLUMN_OVERRIDES (None = drop).",
-      "redacted_id_columns": "Created By (HashID), Approving Supervisor (HashID), Port Name (Code), Alien File Number, SIGMA Subject/Person ID and Sigma Event ID are fully (b)(6)/(b)(7) redacted in both files. Alien File Number and SIGMA Subject/Person ID are dropped per-file in both: in the Sep file their only non-redacted cells are a 'Count: 18724' report footer row, and in the Oct file one stray row holds redaction markers in just those two columns; with the drop each stray row is all-NaN and falls out. Loaded rows: Sep 40,801 of 40,802 raw; Oct 38,772 of 38,773 raw; every loaded row has a parseable event_datetime."
+      "boundaries": "No row in any of the six files falls before 2026-02-01 or after 2026-08-31 23:58:52.",
+      "coverage": "With these six files the inadmissibles base tiling is continuous from CY2014 through October 2026: Feb-Aug 2026 adds 294,620 rows on all 212 days (Feb 35,604; Mar 39,936; Apr 41,295; May 43,060; Jun 41,899; Jul 45,368; Aug 47,458).",
+      "duplicate_columns_verified": "Apr, May, Jun, Jul and Aug carry both 'Disposition' and 'Disposition Name', verified identical on 100.0000% of rows in each file; 'Disposition Name' is dropped per-file via FILE_COLUMN_OVERRIDES. The Feb-Mar file has no 'Disposition Name' column.",
+      "overlap_with_f_2150886486591": "The Sep 2025 - Jan 2026 release (2025-09-01_2026-01-31_024.xlsx) ends at event_datetime 2026-01-31 23:57:56 and the Feb-Mar 2026 file starts at 2026-02-01 00:00:13; the windows do not overlap and no trim is needed.",
+      "redacted_id_columns": "Created By (HashID), Approving Supervisor (HashID), Alien File Number, SIGMA Subject/Person ID and Sigma Event ID are fully (b)(6)/(b)(7) redacted in all six files; they contain no footer rows (unlike Sep/Oct 2026), so they are kept and become all-NULL columns through the normal redaction-to-NULL cast."
     },
-    "refresh": "run-20261221-fable cbp-inadmissibles",
+    "refresh": "run-20261222-fable cbp-repair (Feb-Aug 2026 inadmissibles gap fill)",
     "upstream": {
-      "note": "deportationdata.org/data/cbp.html still answers 403 to non-browser clients (verified 2026-12-21T03:00:41Z, plain curl, default identification). The two new OFO inadmissibles files were fetched directly from the public Box download endpoint already used for the 121 pinned raws, with plain curl and default identification. The deportationdata/cbp GitHub repo (HEAD 10c71137, 2026-12-14) carries only the USBP apprehensions/encounters pipelines; its README states the OFO inadmissibles pipeline is still in progress, so there is no GitHub mirror for these files. File IDs and coverage windows come from the independent browser inventory check of 2026-12-20 (codex-audit-20261220/browser-source-checks.md): the site table lists exactly two inadmissibles releases newer than Jan 2026 (Sep 2026 ~40K, Oct 2026 ~39K); no Feb-Aug 2026 inadmissibles release exists upstream.",
+      "note": "deportationdata.org/data/cbp.html still answers 403 to non-browser clients (verified 2026-12-22, plain curl, default identification), so the six files were fetched directly from the public UCLA Box download endpoint already used for the 121 pinned raws, with plain curl and default identification, and verified against the independent 2026-12-22 audit lock (URLs, sha256, bytes, Content-Disposition filenames, header rows and per-month parsed-date controls all match). The deportationdata/cbp GitHub repo (HEAD 10c71137, 2026-12-14, unchanged since the Dec 21 refresh) still carries only the USBP apprehensions (through Sep 2026) and encounters (through FY2025) pipelines, both already ingested; its OFO inadmissibles pipeline is still in progress, so there is no GitHub mirror for these files.",
       "share": "https://ucla.app.box.com/s/9d8qnnduhus4bd5mwqt7l95kz34fic2v (UCLA Box share behind deportationdata.org/data/cbp.html)"
     }
   },
   "verified": {
-    "data_revision": "9954a25319af246d04cafef9591b59c2dab9de88",
+    "data_revision": "a24183ff0b8c290318a104d68a101496a5e6a024",
     "methods": {
       "DICTIONARY.md": "git-blob-sha1",
       "README.md": "git-blob-sha1",
       "cbp.duckdb": "lfs-sha256",
       "release-manifest.json": "git-blob-sha1"
     },
-    "revision": "f64c6162d387d15f65720fc013d273c287921a87",
+    "revision": "0c402f77ba5333b598296264205cc258dc048814",
     "urls": {
-      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/f64c6162d387d15f65720fc013d273c287921a87/DICTIONARY.md",
-      "README.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/f64c6162d387d15f65720fc013d273c287921a87/README.md",
-      "cbp.duckdb": "https://huggingface.co/datasets/Nason/cbp-database/resolve/f64c6162d387d15f65720fc013d273c287921a87/cbp.duckdb",
-      "release-manifest.json": "https://huggingface.co/datasets/Nason/cbp-database/resolve/f64c6162d387d15f65720fc013d273c287921a87/release-manifest.json"
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/0c402f77ba5333b598296264205cc258dc048814/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cbp-database/resolve/0c402f77ba5333b598296264205cc258dc048814/README.md",
+      "cbp.duckdb": "https://huggingface.co/datasets/Nason/cbp-database/resolve/0c402f77ba5333b598296264205cc258dc048814/cbp.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cbp-database/resolve/0c402f77ba5333b598296264205cc258dc048814/release-manifest.json"
     },
-    "verified_at": "2026-12-21T04:34:38Z"
+    "verified_at": "2026-12-23T01:45:29Z"
   }
 }
